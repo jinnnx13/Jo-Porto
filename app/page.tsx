@@ -1,5 +1,3 @@
-import Image from "next/image";
-import Link from "next/link"; 
 import Hero from "@/components/Sections/Hero";
 import About from "@/components/Sections/About";
 import Projects from "@/components/Sections/Project";

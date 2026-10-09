@@ -25,14 +25,16 @@ export default function SkillsExplorer({ items }: { items: Expertise[] }) {
                             type="button"
                             aria-pressed={active}
                             onClick={() => setSelectedId(item.id)}
-                            className="text-left">
+                            className="text-center">
                                 <Card
                                     className={cn(
                                         "h-full transition-colors hover:border-primary/50", active && "border-primary ring-1 ring-primary"
                                     )}
                                     >
                                         <CardHeader>
-                                            <Icon className="mb-2 h-6 w-6" />
+                                            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-muted">
+                                                <Icon className="size-6" />
+                                            </div>
                                             <CardTitle>{item.title}</CardTitle>
                                             <CardDescription>{item.description}</CardDescription>
                                         </CardHeader>
@@ -41,7 +43,7 @@ export default function SkillsExplorer({ items }: { items: Expertise[] }) {
                     )
                 })}
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 justify-center">
                 {SelectedItem?.tech.map((t) => (
                     <Badge key={t} variant="secondary" className="rounded-full px-3 py-1">
                         {t}

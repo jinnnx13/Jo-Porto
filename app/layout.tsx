@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
-import ScrollNavbar from "@/components/ui/ScrollNavbar";
+import Navbar from "@/components/ui/Navbar";
 import { cn } from "@/lib/utils";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
@@ -32,7 +32,7 @@ export default function RootLayout({
       className={cn("scroll-smooth", "scroll-pt-20", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
       <body className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-        <ScrollNavbar />
+        <Navbar />
         {children}
       </body>
     </html>

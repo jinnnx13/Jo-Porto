@@ -16,9 +16,19 @@ export default function Linkbutton({
     variant = "primary",
     children,
 } : Props) {
+        const className = `rounded-2xl border px-7 py-3.5 text-sm font-medium transition ${styles[variant]}`;
+
+        // Hash links use a plain anchor so repeated clicks always scroll
+        if (href.includes("#")) {
+            return (
+                <a href={href} className={className}>
+                    {children}
+                </a>
+            );
+        }
     return (
-        <Link href={href} className={`rounded-2xl border px-7 py-3.5 text-sm font-medium transition ${styles[variant]}`}>
+        <Link href={href} className={className}>
             {children}
         </Link>
-    )
+    );
 }

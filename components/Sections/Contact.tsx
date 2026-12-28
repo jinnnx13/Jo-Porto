@@ -1,16 +1,21 @@
 import Image from "next/image";
 import SplitSection from "@/components/ui/SplitSection";
+import { Icon, Mail } from "lucide-react";
+import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from "react-icons/fa6";
+import { Button } from "@/components/ui/button";
+import { ComponentType } from "react";
+import { cn } from "cn";
 
-type Social = {name: string; href: string; icon: string};
+type Social = {name: string; href: string; icon: ComponentType<{className?: string}>;};
 
 const EMAIL = "jordan234xr@gmail.com";
 
 const socials: Social[] =[
-    { name: "GitHub", href: "https://github.com", icon: "vercel" },
-    { name: "LinkedIn", href: "https://linkedin.com", icon: "vercel" },
-    { name: "Twitter / X", href: "https://x.com", icon: "vercel" },
-    { name: "Instagram", href: "https://instagram.com", icon: "vercel" },
-    { name: "Email", href: `mailto:${EMAIL}`, icon: "vercel" },
+    { name: "GitHub", href: "https://github.com", icon: FaGithub },
+    { name: "LinkedIn", href: "https://linkedin.com", icon: FaLinkedin },
+    { name: "Twitter / X", href: "https://x.com", icon: FaTwitter },
+    { name: "Instagram", href: "https://instagram.com", icon: FaInstagram },
+    { name: "Email", href: `mailto:${EMAIL}`, icon: Mail },
 ];
 
 export default function Contact() {
@@ -23,23 +28,25 @@ export default function Contact() {
             image="/images/sample1.webp"
             imageAlt="Contact image of the website"
             >
-              <a href={`mailto:${EMAIL}`} className="text-lg text-slate-500 hover:underline dark:text-slate-400">{EMAIL}</a>
-              <ul className="mt-6 flex flex-wrap gap-3">
-                {socials.map((item) => (
-                    <li key={item.name}>
-                        <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.name} className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-slate-900 text-white shadow-sm transition-all duration-300 hover:scal-110 hover:bg-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-100 dark:hover:text-slate-900">
-                            <Image
-                                src={`/${item.icon}.svg`}
-                                alt=""
-                                width={20}
-                                height={20}
-                                className="h-5 w-5 dark:invert"
-                            />
+                <div className="flex flex-col gap-6">
+                    <a href={`mailto:${EMAIL}`} className="text-lg text-slate-500 hover:underline dark:text-slate-400">
+                        {EMAIL}
+                    </a>
+                    <div className="flex flex-wrap items-center gap-3">
+                        {socials.map((item) => (
+                        <a
+                            key={item.name}
+                            href={item.href}
+                            target={item.href.startsWith("mailto:") ? undefined : "_blank"}
+                            rel="noopener noreferrer"
+                            aria-label={item.name}
+                            className="flex size-14 shrink-0 items-center justify-center rounded-full bg-gray-700 text-gray-100 transition-all duration-300 ease-in-out hover:bg-gray-400"
+                        >
+                            <item.icon className="size-7" />
                         </a>
-                    </li>
-                ))}
-                
-              </ul>
+                        ))}
+                    </div>
+                </div>
             </SplitSection>
     )
 }
